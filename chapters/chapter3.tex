@@ -1,0 +1,79 @@
+% Chapter 1
+\addtocontents{toc}{\vspace{0.8em}}
+\chapter{SYSTEM DESIGN AND METHODOLOGY} % Main chapter title
+\addtocontents{toc}{\vspace{0.4em}}
+\label{Chapter3} % For referencing the chapter elsewhere, use \ref{Chapter1} 
+\section{Overview}
+This chapter describes the research methodology employed to achieve the objectives defined in Chapter One. It describes the research design, modelling tools, simulation environments, and RL frameworks used to develop an advanced control mechanism to mitigate the impact of RE and EV penetration on smart grid operations. The research is structured into three integrated phases: system modelling and data analysis, algorithm development (classical and quantum-enhanced RL), and simulation-based evaluation.
+
+
+\section{System Architecture}
+\lipsum[5]
+
+
+\subsection{Some Subsection with Flushleft Alignment}
+\begin{flushleft}
+\textit{where,} \hspace*{0em} $c_1$ \hspace{0em} = weighting coefficient for the value function loss; \\
+\hspace*{1.5em} $c_2$ \hspace{0em} = weighting coefficient for the entropy bonus; \\
+\hspace*{1.5em} $\mathcal{L}^{VF}(\phi)$ \hspace{0em} = value function loss; and \\
+\hspace*{1.5em} $\mathcal{H}(\pi_\theta)$ \hspace{0em} = entropy bonus, promoting exploration. \\
+\end{flushleft}
+%where $c_1$ is a weighting coefficient for the value function loss, $c_2$ is a weighting coefficient for the entropy bonus, $\mathcal{L}^{VF}(\phi)$ is the value function loss, and $\mathcal{H}(\pi_\theta)$ is the entropy bonus, promoting exploration.
+
+\begin{equation}
+\mathcal{H}\bigl(\pi_\theta\bigr) = -\mathbb{E}_a \Bigl[\pi_\theta(a \mid s_t)\,\log\,\pi_\theta(a \mid s_t)\Bigr],
+\end{equation}
+
+
+\begin{table*}[t!] % With asterix mean the table will no be included in the list of tables, t option places table at the top of the page
+\caption{Some Caption for the table}
+\label{tab:Something}
+% \centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{12pt} % space between columns
+\begin{tabular}{|p{0.40\linewidth}|>{\centering\arraybackslash}p{0.45\linewidth}|}
+\hline
+\textbf{Component} & \textbf{Value} \\
+\hline
+Total Timesteps & 100000 \\
+\hline
+Learning Rate & $1 \times 10^{-3}$ to $5 \times 10^{-4}$ \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+
+\subsection{Some Level 2 Section}
+\lipsum[3]
+
+\subsubsection{Some Level 3 Section}
+\lipsum[2]
+\begin{equation}
+	\label{eqn:somthing}
+\max_{\pi_\theta} \; \mathbb{E}_{\mathbf{s}_t \sim \mathcal{D}} \left[ \sum_{t=0}^{\infty} \gamma^t r(t) \right]
+\end{equation}
+using temporal-difference learning with the Bellman residual given by Equation \ref{eqn:somthing}.
+
+
+
+\begin{table}[ht]
+\caption{Caption for the 2 Column Table with Fixed Width}
+\label{tab:hyperparameters}
+% \centering
+\renewcommand{\arraystretch}{1.3}
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{|p{0.30\linewidth}|>{\centering\arraybackslash}p{0.58\linewidth}|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Something & *** kg \\
+\hline
+Another & *** kg \\
+\hline
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Chapter Summary} 
+\lipsum[5]

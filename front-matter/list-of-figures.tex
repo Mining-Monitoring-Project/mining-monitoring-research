@@ -1,0 +1,22 @@
+%----------------------------------------------------------------------------------------
+% LIST OF FIGURES
+%----------------------------------------------------------------------------------------
+
+\makeatletter
+\titlecontents{figure}
+[0pt]
+{}
+{\MakeUppercase{Fig.~\thecontentslabel\quad Title Page}\quad}
+{}
+{\titlerule*[0.5pc]{.}\contentspage}
+
+\vspace{10pt}
+\chapter*{\large\bfseries\centering\vspace{15pt} LIST OF FIGURES}
+\addcontentsline{toc}{chapter}{LIST OF FIGURES} %to have in ToC
+\phantomsection
+\vspace{-2ex}
+\textbf{Figure} \hspace{0.38\textwidth} \textbf{Title} \hspace{0.38\textwidth} \textbf{Page}
+\vspace{-2ex}
+\@starttoc{lof}
+\makeatother
+\clearpage

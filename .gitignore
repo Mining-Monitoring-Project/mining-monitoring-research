@@ -12,3 +12,5 @@
 *.synctex*
 *.toc
 *.xdv
+build/
+.vscode/*.log

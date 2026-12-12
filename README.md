@@ -27,11 +27,14 @@ The existing directory and file names correspond to the requested FrontMatter, C
 
 ## Build
 
-Run normally rather than with elevated administrator privileges:
+Run normally rather than with elevated administrator privileges. From this repository directory:
 
 ```powershell
-cd "<workspace>\mining-monitoring-research"
-latexmk -pdf main.tex
+mkdir build -Force
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+biber --output_directory=build build/main
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
 ```
 
-The build uses pdfLaTeX and Biber. Output is directed to `build/`.
+The PDF is written to `build/main.pdf`. The first pdfLaTeX pass creates auxiliary files, Biber processes the bibliography, and the remaining pdfLaTeX passes resolve references. No latexmk configuration is used.

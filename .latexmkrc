@@ -3,5 +3,9 @@ $pdf_mode = 1;
 $bibtex_use = 2;
 $out_dir = 'build';
 $aux_dir = 'build';
-$pdflatex = 'pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build %O %S';
-$biber = 'biber --output_directory build %O %B';
+
+# Let latexmk manage output-directory arguments consistently.
+# pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+# biber --output_directory=build build/main
+# pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex
+# pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex

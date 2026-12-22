@@ -6,73 +6,107 @@
 \label{Chapter1} % For referencing the chapter elsewhere, use \ref{Chapter1} 
 
 \section{Background of the Study}
-The introduction acts as a funnel, starting broad and narrowing down to the specific contribution \citep{Reference1}. It should:
-\begin{enumerate}[itemsep=2pt]
-	\item State the general area of research.
-	\item Introduce the specific problem and state \textit{why} it is important/interesting.
-	\item Outline the approach taken to solve the problem.
-	\item Outline the principal results and their significance.
-	\item \textit{Note:} Do not simply repeat the abstract. Avoid platitudes and clichés \citet{Reference3}.
-\end{enumerate}
+Mining plays an important role in Ghana’s economy. It supports national development and provides livelihoods for many communities. At the same time, mining can place considerable pressure on the environment, contributing to land degradation, vegetation loss and water pollution. These impacts are particularly visible in areas where artisanal and small-scale mining (ASM) takes place. Clearing land, excavating soil and removing vegetation can significantly change the natural landscape \citep{forkuorMappingMonitoringSmallScale2020,barenblittLargeFootprintSmallscale2021}.
+
+ASM is an important source of income in many Ghanaian communities. However, the growth of poorly regulated operations has raised concerns about environmental damage and the sustainable use of mineral resources. \citet{owusu-nimoSpatialDistributionPatterns2018} mapped illegal ASM operations across eleven municipal and district assemblies in the Western Region. They identified 7,470 mining operations across 312 communities. Tarkwa-Nsuaem had 3,648 of these sites, making it one of the main mining hotspots included in the study. These findings show both the scale of ASM activity and how concentrated it can be in parts of the region.
+
+The effects of mining can also reach beyond the sites where extraction takes place. Disturbed land may contribute to deforestation, changes to the landscape and damage to surrounding ecosystems. To examine these changes, \citet{barenblittLargeFootprintSmallscale2021} used Landsat imagery and Google Earth Engine to study vegetation conversion linked to artisanal gold mining in southwestern Ghana from 2005 to 2019. They estimated that about 47,000 hectares of vegetation were converted to mining during that period, including approximately 700 hectares within protected areas. Their findings illustrate the extent of mining-related land change and the need to monitor affected areas.
+
+Several studies have focused specifically on ASM in the Tarkwa-Nsuaem Municipality. \citet{kumi-boatengSpatialAnalysisArtisanal2020} used image-processing techniques on Landsat 8 imagery to map mining activity across the municipality, which they reported as covering 1,045.65 km². They identified 221 clusters of mining sites, covering about 26.79 km². They also examined how these sites were situated in relation to rivers, forest reserves, large-scale mining areas and urban settlements. The study showed how satellite imagery can help locate mining activity and identify environmentally sensitive areas that may need attention or reclamation.
 
 
+Although these studies provide useful information, mining activity continues to change. Sites may expand, move or become inactive, and new disturbed areas may appear over time. Effective monitoring therefore needs to look beyond the locations of known sites and track how disturbed areas develop across different observation periods. Reliable spatial information can help guide environmental monitoring and reclamation planning, as well as assessments of how mining activity relates to authorised areas.
+
+
+Remote sensing offers a practical way to observe land-surface changes over large areas. Satellite imagery can be used to examine changes in vegetation, surface conditions and land cover over time. For example, \citet{forkuorMappingMonitoringSmallScale2020} studied whether Sentinel-1 synthetic aperture radar imagery could be used to monitor small-scale mining in southwestern Ghana between 2015 and 2019. They analysed patterns in radar backscatter over time to identify land-cover changes caused by mining and showed that the approach could help detect new mining areas each year. However, about 25% of the Sentinel-1 observations they analysed were considered unusable because of atmospheric effects associated with intense rainfall. This highlights the importance of accounting for data quality when using satellite imagery in tropical environments.
+
+
+Optical satellite imagery can also help identify land disturbances associated with mining. \citet{gallweySentinel2BasedMultispectral2020} developed a multispectral convolutional neural network to detect ASM activity in Ghana using Sentinel-2 imagery. They compared its results with existing detection methods and visual assessments of sampled locations. In the sampled-point assessment, the model’s omission and commission errors were both below 8%. The researchers then applied the model to monitor mining and urban land-use changes across approximately six million hectares of southern Ghana. Their work demonstrates how deep learning can help analyse satellite imagery and identify land-use changes over large areas.
+
+
+Recent advances in artificial intelligence have created new opportunities to automate the interpretation of satellite imagery. Deep learning methods, including convolutional neural networks, can learn spatial and spectral patterns from labelled image data. Image segmentation models such as U-Net are useful when the goal is to identify and outline features at the pixel level. In a mining context, these methods could help map visible features such as excavated areas, water-filled pits, spoil deposits and other disturbed surfaces. Their reliability, however, depends on having suitable training data, consistent annotation practices and independent reference information for evaluation.
+
+
+Mapping mining-related disturbances is only one part of the task. Geographic information systems (GIS) can also be used to examine how detected sites relate to other mapped features. For example, mining footprints can be overlaid with lease boundaries and other relevant spatial data. In Ghana, the Minerals and Mining Act, 2006 (Act 703), sets out the licensing framework for mining operations, and Section 82 requires a licence for small-scale mining operations \citep{MineralsMiningAct2019}. Spatial comparisons can help identify areas that may need further attention. However, confirming whether a site complies with its lease requires accurate licensing records, the relevant licence conditions and information about when the activity occurred.
+
+
+This project proposes an AI-powered geospatial system to detect mining-related land disturbances and monitor their spatial relationship with mining lease boundaries in the Tarkwa-Nsuaem Municipality. The system will combine Sentinel-1 and Sentinel-2 imagery with deep-learning segmentation and GIS analysis, and present the results through a web-based dashboard. It is expected to produce a comparison of segmentation approaches, maps showing changes in potential encroachment over time, and a dashboard that allows users to export target coordinates for drone verification and record field feedback. Together, these tools are intended to help municipal stakeholders screen areas more quickly and make better-informed decisions before committing resources to enforcement or reclamation.
+
+
+
+ 
 \section{Problem Definition}
-Problem definition is the process of clearly and precisely identifying the specific issue, gap, or question that a research study aims to address. It serves as the foundation upon which the entire research is built.
+Monitoring the effects of artisanal and small-scale mining (ASM) in the Tarkwa-Nsuaem Municipality is not always straightforward. Mining sites can change quickly as new pits are dug, spoil is deposited and vegetation is cleared. Some excavations also fill with water, making the affected areas look different over time. Field surveys can help, but they may take considerable time and money, and some sites can be difficult or dangerous to reach. Satellite monitoring has its own challenges: cloud cover can obscure optical images, and heavy rainfall can affect radar data.
 
-Key Elements
-\begin{itemize}
-	\item Identifying the gap – Recognizing what is unknown, unresolved, or inadequately explained in existing knowledge/literature
-	\item Stating it clearly – Articulating the problem in specific, unambiguous terms (not vague or overly broad)
-	\item Establishing significance – Explaining why the problem matters (theoretically, practically, or socially)
-	\item Scoping – Defining boundaries (what is included/excluded from the study)
-	\item Feasibility – Ensuring the problem can realistically be investigated with available resources, time, and methods
-\end{itemize}
+
+It is also important to know whether mining is taking place within an authorised concession. To assess possible encroachment, mapped mining areas need to be compared with lease boundaries and checked against up-to-date licensing information. Section 82 of Ghana’s Minerals and Mining Act, 2006 (Act 703), forms part of the licensing framework for small-scale mining. Without reliable boundary, licensing and date information, it can be difficult to tell which changes may require further investigation.
+
+
+Finding possible mining sites from satellite images is only the first step; those sites may still need to be checked on the ground. Maps do not always make it easy to choose locations for follow-up, share coordinates for drone surveys or record what field teams find. As a result, inspections may be less focused or action may be delayed.
+
+
+This study will develop a geospatial workflow to help monitor mining-related land disturbance in Tarkwa-Nsuaem. It will use a deep-learning model trained on the `SmallMinesDS` dataset to map disturbed areas, compare those areas with mining lease boundaries, and provide tools for sharing locations and recording field-check results. The aim is to help stakeholders identify sites that may need closer attention.
 
 
 \section{Aim and Objectives }
-The  aim of this project work is to develop ********. 
+To develop a web-based geospatial system that uses artificial intelligence and satellite imagery to map mining-related land disturbances and identify areas that may require further investigation in relation to mining lease boundaries in the Tarkwa-Nsuaem Municipality, Ghana.
 
 The specific objectives of this project work are to:
 
 \begin{enumerate}[label=\roman*.]
-	\item Investigate the impact of *********;  
-	\item Develop a real-time *********;  
-	\item Develop a ******; and     
-	\item Implement the proposed model in a *******.
-	
+	\item To acquire and preprocess satellite imagery and relevant geospatial data for mapping mining-related land disturbances in the study area;  
+	\item To develop and compare three deep-learning models, including a modified U-Net, and identify the model that performs best at detecting mining-related disturbances; 
+	\item To develop a GIS-based framework for comparing detected disturbances with verified mining lease boundaries and flagging potential encroachment for further review; and     
+	\item To implement the framework in a web-based GIS platform that presents the results and supports the sharing of locations and recording of field-verification findings.
 \end{enumerate}
 
 \section{Scope of the Research}
-The scope of this project work is confined to **********.
+This study focuses on developing an AI-powered geospatial system to map mining-related land disturbance and compare it with available mining lease boundaries in the Tarkwa-Nsuaem Municipality, Ghana. Satellite imagery and the `SmallMinesDS` dataset will be used to train and evaluate three deep-learning models, including a modified U-Net. The best-performing model will then be incorporated into a GIS framework to examine where detected disturbances occur in relation to lease boundaries.
+
+The system will be presented through a web-based GIS platform. Users will be able to view detection results, explore changes in mining-related disturbances over time and identify locations that may need further investigation.
+
+The study is limited to satellite-based monitoring and the datasets and lease-boundary information available for the research. It will not carry out field enforcement, make independent legal judgments about mining violations or provide continuous, real-time monitoring.
 
 \section{Methods Used}
-Example: This project work adopts a mixed-methods approach that integrates a systematic review of existing literature with mathematical modelling and simulation-based experiments to effectively address the research objectives. The specific methods used are as follows:
+This project used a quantitative, experimental approach, bringing together satellite imagery, deep learning and GIS. The work involved the following steps:
 
 \begin{enumerate}[label=\roman*.]
-	\item {A structured review was conducted using ********. }      
-	\item {The research formulated optimisation models for ********. }    
-	\item {The proposed algorithms were implemented and tested on  ********}  
+	\item {Relevant studies were reviewed to understand how satellite imagery and geospatial tools can be used to detect and monitor mining-related land disturbance. }      
+	\item {Satellite imagery and supporting geospatial data were collected and prepared for analysis. }    
+	\item {Three deep-learning models, including a modified U-Net, were trained using the `SmallMinesDS` dataset. Their results were compared to identify the model that best detected disturbed land.}  
+	\item {The selected model’s results were compared with available mining lease boundaries to examine where disturbances occurred and how they changed over time.}
+	\item {The selected model and geospatial analysis were combined in a web-based GIS platform so users could view and explore the results.}
 	
 \end{enumerate}
 
 \section{Tools and Facilities Used }
 
-Example: The successful completion of the project work relies on a combination of computational, laboratory, institutional, and information facilities:
 \begin{enumerate}[label=\roman*.]
-	\item { High-performance personal computing facility with multi-core processors and cloud-based environments, were used for ******** }     
-	
-	\item {Software Tools and environments such as  Python (TensorFlow, PyTorch) for *****}      
-	\item {Laboratory facilities utilised include Memorial University, Newfoundland, Canada, Quantum Computing Laboratory, which provided access to quantum circuit simulation platforms and technical expertise for ********* }  
-	\item And others
+	\item { Personal computers with multi-core processors and cloud-computing services supported satellite-image processing, model training and system development.}     
+	\item {Python, PyTorch, Rasterio, GeoPandas, GDAL and QGIS were used to develop the models, process imagery and carry out geospatial analysis.}      
+	\item {Google Earth Engine and the Copernicus Data Space Ecosystem were used to access and process Sentinel-1 and Sentinel-2 satellite imagery.}  
+	\item {FastAPI, HTML, CSS, JavaScript and Leaflet were used to build the web-based GIS platform.}
+	\item {PostgreSQL was used to manage geospatial and system data, while Git and GitHub were used to track changes to the project’s source code.}
+	\item {Google Scholar, IEEE Xplore and ScienceDirect were used to find relevant research papers, journal articles and technical documentation.}
 	
 \end{enumerate}
 
 \section{Limitations of the Project Work}
-Although this research presents ********.  
+This study uses satellite imagery and artificial intelligence to map mining-related land disturbance and identify locations that may need further review. However, the system’s performance will depend on the quality and availability of both the satellite images and the data used to train the models. Cloud cover, weather, vegetation and seasonal changes may also make some mining features harder to identify.
+
+The analysis will also depend on the accuracy and completeness of the mining lease boundary data available for the study. The system is limited to the Tarkwa-Nsuaem Municipality and to the satellite images available for the periods examined. It can highlight disturbances that appear to fall outside lease boundaries, but it cannot determine whether mining is illegal or confirm a breach of licence conditions. Such findings would need to be checked against current licensing information and, where necessary, verified in the field.
 
 \section{Organisation of the Project Report}
-The rest  of the thesis is organised as follows: 
-Chapter 2 presents a review of theoretical concepts ********.  
-Chapter 3 outlines the research methodology *********.    
-Chapter 4 gives the results *******.  
-Chapter 5 presents conclusions and recommendations *********. 
+The remainder of this report is organised into four chapters:
+
+\begin{enumerate}[label=\roman*.]
+	\item Chapter Two reviews research and key concepts related to mining-related land disturbance, remote sensing, satellite-image processing, deep learning, geospatial analysis and mining lease monitoring. It also discusses existing methods and identifies the gaps this study aims to address.
+
+	\item Chapter Three describes how the study was carried out. It covers the study area, data collection and preparation, development and evaluation of the deep-learning models, the geospatial analysis and the development of the web-based GIS platform.
+
+	\item Chapter Four presents and discusses the study’s findings. These include the comparison of the three models, the results produced by the selected model, the geospatial analysis and the features of the web-based GIS platform.
+
+
+	\item Chapter Five summarises the conclusions drawn from the findings and explains how the study addressed its objectives. It also offers recommendations and suggests areas for future research and system improvement.
+
+\end{enumerate}

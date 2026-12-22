@@ -1,18 +1,31 @@
 %----------------------------------------------------------------------------------------
 % TABLE OF CONTENTS
 %----------------------------------------------------------------------------------------
+
+% --- Title ---
+% \chapter* makes an unnumbered chapter heading, so the top margin
+% and title style follow your chapter settings. It also starts a new page.
+\chapter*{TABLE OF CONTENTS}
+
+% Lists this page inside the contents itself (as in the UMaT specimen)
 \phantomsection
-\vspace*{20pt}
-\addcontentsline{toc}{chapter}{TABLE OF CONTENTS} % to have in ToC
+\addcontentsline{toc}{chapter}{TABLE OF CONTENTS}
 
-\renewcommand{\contentsname}{\hfill\large\bfseries TABLE OF CONTENTS\hfill} % Centered title
-\vspace{-5ex}
+% --- Column headings ---
+% \hfill pushes "Page" to the right margin
+\noindent\textbf{Contents}\hfill\textbf{Page}\par
+\vspace{1em} % gap between the headings and the first entry
 
-\textbf{Contents} \hspace{0.82\textwidth} \textbf{Page}
-\vspace*{-4.5cm}
+% --- Entry settings ---
+\setcounter{tocdepth}{2}                % show up to three heading levels, e.g. 1.1.1
+\setlength{\cftsecindent}{0pt}          % sections start at the left margin
+\setlength{\cftsubsecindent}{2.2em}     % indent for subsections
+\setlength{\cftbeforechapskip}{0pt}     % no extra space before chapter entries
 
-\setlength{\cftsecindent}{0pt}
-\setlength{\cftsubsecindent}{2.2em}
-\setlength{\cftbeforechapskip}{0pt}
-\tableofcontents
-\pagebreak
+% --- Print the entries ---
+% Prints the list only, without adding a second title
+\makeatletter
+\@starttoc{toc}
+\makeatother
+
+\clearpage % start the next section on a new page

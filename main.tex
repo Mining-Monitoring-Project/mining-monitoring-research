@@ -52,6 +52,11 @@
 \usepackage{pgfgantt}                   % Gantt charts
 \usepackage{lscape}                     % landscape pages
 \usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{ltablex}
+\keepXColumns
 
 %----------------------------------------------------------------------------------------
 % REFERENCES (UMaT Harvard style, data from Zotero)
@@ -263,7 +268,7 @@
 \clearpage
 \input{front-matter/table-of-contents}
 % \input{front-matter/list-of-figures}
-% \input{front-matter/list-of-tables}
+\input{front-matter/list-of-tables}
 % \input{front-matter/list-of-symbols}         % optional
 \input{front-matter/list-of-abbreviations}
 
@@ -275,7 +280,7 @@
 \raggedright        % the guide advises against right justification
 
 \include{chapters/chapter1}
-% \include{chapters/chapter2}
+\include{chapters/chapter2}
 % \include{chapters/chapter3}
 % \include{chapters/chapter4}
 % \include{chapters/chapter5}

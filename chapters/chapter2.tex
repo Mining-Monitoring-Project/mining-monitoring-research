@@ -4,48 +4,224 @@
 \addtocontents{toc}{\vspace{0.4em}}
 \label{Chapter2} % For referencing the chapter elsewhere, use \ref{Chapter2} 
 \section{Overview}
+This chapter reviews the literature related to developing an AI-powered geospatial system for detecting mining-related land disturbance and monitoring mining lease boundaries. It discusses artisanal and small-scale mining (ASM), the environmental effects of mining and the difficulties involved in monitoring these activities in Ghana, especially within the Tarkwa-Nsuaem Municipality.
 
-\lipsum[3]
+The chapter also explains how remote sensing technologies, particularly Sentinel-1 and Sentinel-2 satellite imagery, can help identify disturbed land. It examines the use of artificial intelligence and deep-learning methods to detect mining areas, including the role of the SmallMinesDS dataset in training and evaluating models. It also considers how changes over time and Geographic Information Systems (GIS) can be used to monitor land changes and compare detected disturbances with available mining lease boundaries.
 
-\section{Some Section under Literature Review}
-\lipsum[5]
- wind and solar energy sources. 
+Finally, the chapter reviews related studies and discusses their methods and limitations. It identifies the gap that this project aims to address.
 
-\subsection{Some Subsection under Literature Review}
-\lipsum[5]
+\section{Artisanal and Small-Scale Mining (ASM)}
+Artisanal and small-scale mining (ASM) involves extracting minerals with limited equipment, labour and financial resources. These activities may be carried out by individuals, organised groups or small companies. In Ghana, small-scale mining is regulated under the Minerals and Mining Act, 2006 (Act 703), which establishes licensing requirements and sets out the rules for mining operations. Despite this framework, some mining activities continue to take place outside the legal system.
 
-\begin{figure}[ht]
-\centering	
-\includegraphics[width=5.4in]{Figures/SLR flow diagram.png} 
-\caption{Systematic Literature Review  Flow Diagram}\label{im_022}
-\end{figure}
+ASM makes a valuable contribution to Ghana’s mining industry. It produces gold, creates jobs and provides income for many people. However, poorly managed mining can cause serious environmental and legal problems. These challenges are particularly noticeable in mining communities across the Western Region, where extensive operations have changed the appearance of the surrounding landscape.
 
-\begin{table}[ht]
-\caption{Some Table Caption with Fixed With under Literature Review}
-\label{tab:data_characteristics}
-\begin{tabular}{|p{11.8cm}|c|}
-\hline
-\textbf{Data Description} & \textbf{Results} \\
-\hline
-Timespan & 2016:2024 \\
-\hline
-Sources (Journals) & 62 \\
-\hline
-Documents Retrieved & 101 \\
-\hline
-Documents Average Age & 3.48 \\
-\hline
- Citation per Document (Average) & 34.67 \\
-\hline
-\end{tabular}
-\end{table}
+\citet{owusu-nimoSpatialDistributionPatterns2018} recorded 3,648 small-scale gold mining sites in the Tarkwa-Nsuaem Municipality during their study. \citet{kumi-boatengSpatialAnalysisArtisanal2020} also used satellite imagery and spatial analysis to examine how small-scale mining activities are distributed within the municipality.
 
-\section{ Related Works}
-\lipsum[2]
-\subsection{Some Subsection under Related Works}
-In \citep{zhao2024optimizing}, the authors *******. To further enhance the *****, \citet{Yang2024Renewable} proposed *****. 
+Mining operations can remove vegetation, degrade land and change surface conditions. Excavation may leave open pits, spoil heaps and water-filled ponds. These features alter the natural environment and may harm nearby rivers and ecosystems. \citet{barenblittLargeFootprintSmallscale2021} found that large areas of vegetation in southwestern Ghana have been converted to artisanal mining areas. Their findings show why mining-related land changes need to be monitored using reliable geospatial methods.
+
+The scale and environmental effects of ASM highlight the need for effective monitoring systems. Satellite imagery and Geographic Information Systems (GIS) can help identify and map disturbed areas. They can also show how detected mining areas relate to approved lease boundaries. These tools provide a foundation for developing automated systems that can detect mining disturbance and support lease-compliance monitoring.
+
+
+\section{Remote Sensing for Monitoring Mining Activities}
+Remote sensing involves collecting information about the Earth’s surface without physically touching the area being observed. It uses sensors carried by satellites, aircraft and other platforms to capture reflected or emitted electromagnetic energy. These measurements can be examined to identify changes in land cover and land use. Remote sensing is especially useful for environmental monitoring because it allows large areas to be observed repeatedly over time.
+
+In mining monitoring, remote sensing can be used to detect features associated with mining operations, including exposed soil, cleared vegetation, excavation pits, mine ponds and spoil deposits. Comparing images taken at different times makes it possible to identify newly disturbed land and track the growth of existing mining sites. This approach is particularly helpful when mining sites are widely distributed or when regular field inspections are difficult. Previous studies have shown that satellite imagery and machine-learning techniques can successfully detect artisanal and small-scale mining (ASM) activities in Ghana \citep{forkuorMappingMonitoringSmallScale2020,gallweySentinel2BasedMultispectral2020}.
+
+This study will make use of Sentinel-1 and Sentinel-2, which provide different but complementary types of information.
+
+Sentinel-1 uses Synthetic Aperture Radar (SAR), an active sensing technology that sends microwave signals towards the ground and records the energy reflected by the surface. Unlike optical systems, SAR can collect images during the day or at night and can often provide useful observations through cloud cover. This makes Sentinel-1 valuable in tropical areas such as Tarkwa-Nsuaem, where clouds can prevent frequent optical observations. Changes in radar backscatter can indicate variations in surface conditions caused by land disturbance and mining activity \citep{forkuorMappingMonitoringSmallScale2020}.
+
+
+Sentinel-2 uses a multispectral optical instrument to capture information in 13 spectral bands at several spatial resolutions. The bands cover visible, near-infrared and shortwave-infrared wavelengths, allowing researchers to examine vegetation, exposed soil and water. In mining monitoring, Sentinel-2 imagery can help distinguish disturbed land from surrounding vegetation and reveal features such as ponds and bare ground. It can also be used to calculate spectral indices that describe vegetation and land-cover conditions. \citet{gallweySentinel2BasedMultispectral2020} demonstrated the use of Sentinel-2 imagery with deep learning to detect ASM in Ghana.
+
+Satellite-based monitoring has several advantages. It can provide regular observations at relatively low cost, cover large areas and support the study of long-term land-change patterns. Combining radar and optical imagery may improve detection because the two sources provide different information about disturbed surfaces. However, satellite monitoring also has limitations. Clouds, atmospheric conditions and shadows may reduce the quality of optical images, while surface moisture, vegetation and terrain may affect radar measurements. Small mining features may also be difficult to identify because of the spatial resolution of the imagery. In addition, some natural surfaces may appear visually or spectrally similar to mining-disturbed areas, which can lead to misclassification. Therefore, suitable image-processing methods, dependable reference data and appropriate classification techniques are needed to improve accuracy \citep{nursamsiRemoteSensingArtisanal2024}.
+
+In this study, Sentinel-1 and Sentinel-2 imagery provide complementary information for identifying mining-related land disturbance in the Tarkwa-Nsuaem Municipality. Sentinel-1 can support monitoring when cloud cover limits optical observations, while Sentinel-2 provides spectral information for detecting changes in vegetation, exposed land and water. Using both datasets will support the development of an AI-based system for mapping mining disturbance and monitoring changes over time.
+
+\section{Artificial Intelligence in Mining Disturbance Detection}
+Artificial intelligence (AI) enables computer systems to perform tasks that usually require human intelligence, such as recognising patterns, making classifications and supporting decisions. Machine learning (ML), a branch of AI, allows systems to learn patterns from data and use that knowledge to make predictions. Deep learning builds on this idea by using artificial neural networks with several processing layers. These techniques have become useful in remote sensing because they can automatically analyse large collections of satellite images \citep{maDeepLearningRemote2019,kazanskiyComprehensiveReviewRemote2025}.
+
+Deep learning is increasingly used to analyse satellite images because it can learn relevant features directly from the data. Unlike traditional methods, which often require researchers to specify the features to examine, deep-learning models can identify complex spatial patterns linked to land-cover types and surface conditions. These methods can support land-cover classification, environmental monitoring and change detection. However, their performance depends on factors such as image quality, the size and accuracy of the training data and the characteristics of the study area \citep{maDeepLearningRemote2019,kazanskiyComprehensiveReviewRemote2025}.
+
+Satellite images can be analysed through image classification or semantic segmentation. Image classification assigns a category to an entire image or a small section of an image. In contrast, semantic segmentation assigns a class to every pixel. Segmentation therefore provides more detailed information about the location and extent of surface features \citep{lvDeepLearningbasedSemantic2023}. This distinction is important for mining monitoring because disturbances often occupy irregular and scattered areas. Pixel-level predictions can identify excavation areas, spoil deposits and mining ponds more precisely than assigning a single mining label to an entire image.
+
+Convolutional neural networks (CNNs) are deep-learning models commonly used for image analysis. They use convolution operations to identify features such. as edges, textures and shapes. As information passes through successive layers, the network combines these features to recognise more complex patterns. CNNs have been applied to image classification and other remote-sensing tasks because they can learn hierarchical representations from image data \citep{chenReviewImageClassification2021}. Their ability to learn spatial patterns makes them suitable for identifying the visual characteristics of mining-related land disturbances.
+
+U-Net is a CNN architecture originally developed for biomedical image segmentation by \citep{ronnebergerUNetConvolutionalNetworks2015}. Its structure consists of an encoder, a decoder and skip connections. The encoder identifies increasingly complex features while reducing the image’s spatial dimensions. The decoder gradually restores spatial resolution and produces a pixel-level prediction. Skip connections transfer information from matching encoder layers to the decoder, helping the model preserve spatial details that may be lost during feature extraction.
+
+U-Net has also been applied in remote sensing and mining disturbance detection. \citet{malikUNetConvolutionalNeural2021} used U-Net-based models to identify and measure placer mining disturbances across watershed areas. Their work shows that semantic segmentation can support the mapping of mining-related surface changes, although performance may vary between locations and image conditions. \citet{saputraMultimodalDeepLearning2025} investigated deep-learning approaches for segmenting mining footprints in multispectral imagery. \citet{silvaAutomatedDetectionAnalysis2023} also demonstrated how AI can be used to detect mining waste deposits in Sentinel-2 images. These studies show the potential of automated approaches for monitoring mining-related environmental changes.
+
+They also show that model selection should consider the target features, the available imagery and the characteristics of the study area. Based on the existing research, U-Net provides a suitable architecture for investigating mining-related land disturbances in the Tarkwa-Nsuaem Municipality. In this study, the model will focus on distinguishing disturbed mining areas from other surface features rather than automatically treating every area of exposed soil as evidence of mining.
+
+\section{Mining Image Datasets and Data Preparation}
+The performance of supervised deep-learning models depends on the availability of suitable training data and reliable reference labels. Labelled satellite images provide examples from which a model learns to recognise specific surface features. They also make it possible to compare model predictions with reference information during validation and testing. In remote sensing, the quality, consistency and geographical coverage of the labels are important because a model may not perform equally well in an area whose landscape differs from the one used for training.
+
+
+The `SmallMinesDS` dataset was developed to support mapping of artisanal and small-scale gold mining through the combined use of optical and radar imagery. \citet{ofori-ampofoSmallMinesDSMultimodalDataset2025} describe the dataset as containing satellite images together with corresponding reference masks. It covers about 3,200 km² across five administrative districts in southwestern Ghana and includes image patches from several observation periods. The combination of satellite imagery and labelled mining footprints makes it a useful resource for developing and evaluating models in a Ghanaian context.
+
+Before the images are used for model training, they must be prepared to ensure that they are consistent and suitable for the selected model. This process may include aligning the images, selecting relevant bands, normalising pixel values, resizing the images and dividing them into smaller patches. If optical and radar images are obtained on different dates or by different sensors, their spatial correspondence must be checked carefully. Differences in resolution, image orientation and data values can affect how the datasets are combined. Appropriate preprocessing helps prevent these inconsistencies from interfering with model learning.
+
+Image annotation provides the reference information needed for supervised learning. In semantic segmentation, annotations are represented as masks, with each pixel assigned to a specific class. For mining disturbance mapping, the masks should clearly distinguish mining-related features from non-mining surfaces. Annotation rules should be applied consistently because mining features can sometimes resemble exposed soil or other naturally disturbed land. As a result, errors or ambiguities in the reference masks may affect both model training and evaluation.
+
+`SmallMinesDS` is relevant to this project, but it should not automatically be assumed to represent every mining condition in the Tarkwa-Nsuaem Municipality. Its geographical coverage, mining practices, landscape, image-acquisition conditions and disturbance patterns may differ from those in the study area. The available image dates and label classes must also be examined to determine whether the dataset is suitable for the proposed work. These differences mean that a model trained on `SmallMinesDS` may not transfer perfectly to Tarkwa-Nsuaem.
+
+For this study, `SmallMinesDS` will provide a useful source of labelled data for investigating mining disturbance segmentation. The dataset’s coverage, image characteristics and annotation scheme will be assessed in relation to the target area and the satellite imagery used. Images and reference masks will then be prepared so that they are compatible with the proposed model. This process will support model training and evaluation while recognising that findings obtained in one geographical setting may not fully represent another.
+
+
+\section{Multi-Temporal Analysis of Mining Activities}
+Multi-temporal analysis compares satellite images taken on different dates to identify changes in land-surface conditions. Unlike analysing a single image, this approach helps researchers see how environmental changes begin, expand or remain over time. It is commonly used in remote sensing to monitor land-cover change and human activities that affect the environment. In mining areas, multi-temporal analysis provides a way to understand how disturbed land develops across different observation periods.
+
+Monitoring land cover over time helps identify areas where the environment is changing. By comparing images from different periods, researchers can detect newly disturbed locations, changes to existing mining footprints and the growth of affected land. \citet{forkuorMappingMonitoringSmallScale2020} demonstrated this approach in southwestern Ghana using Sentinel-1 radar images collected between 2015 and 2019. They used change-detection techniques to identify land-cover changes linked to mining and examine where and when those changes occurred. Their study shows that radar satellite observations can help monitor small-scale mining activities in Ghana.
+
+Seasonal conditions are important when analysing satellite imagery, especially in tropical areas. Rainfall, vegetation growth and surface moisture can change the way land surfaces appear in satellite images. As a result, images taken in different seasons may vary even when no mining activity has occurred. \citet{forkuorMappingMonitoringSmallScale2020} noted that some Sentinel-1 images were affected by atmospheric conditions associated with rainfall in certain months. This highlights the need to consider image quality and acquisition conditions when selecting images for change detection.\citet{moomenAssessingApplicationsEarth2022} also emphasised the value of Earth-observation data and suitable monitoring methods for understanding artisanal and small-scale mining activities.
+
+Multi-temporal analysis can help identify changes caused by excavation, spoil deposition, exposed mining surfaces and the creation of mining ponds. Comparing disturbance footprints from different periods makes it possible to identify new areas of impact and changes in the size of existing disturbed areas. These results must be interpreted carefully, however, because seasonal changes, vegetation recovery and variations in image quality may affect the findings. Combining image-based detection with observations from several periods can provide a more reliable understanding of mining-related land changes.
+
+In this study, multi-temporal analysis will be used to monitor mining-related land disturbance in the Tarkwa-Nsuaem Municipality. Sentinel-1 and Sentinel-2 images from selected periods will be examined to identify changes in disturbance footprints. Image selection will consider seasonal consistency and acquisition conditions so that changes unrelated to mining are reduced as far as possible. Comparing the results will help identify newly detected and expanding disturbances, providing a clearer picture of how mining-related land change develops over time.
+
+\section{Geographic Information Systems in Mining Monitoring}
+Geographic Information Systems (GIS) are tools for collecting, storing, managing, analysing and presenting geographically referenced information. GIS allows spatial datasets from different sources to be combined within a common mapping framework. It is widely used in environmental monitoring because it helps researchers identify patterns and relationships among geographical features. In mining environments, GIS can be used to map disturbed land and examine how it relates to mining sites, rivers, forest reserves and administrative boundaries.
+
+Spatial analysis involves studying the distribution of features and the relationships between them. Common GIS techniques include buffering, intersection, distance measurement and spatial overlay. These methods make it possible to combine information from several datasets for further analysis. \citet{sulemanSelectingSuitableSites2017} showed how GIS techniques can support mining planning by identifying suitable locations for mine waste dumps at Gold Fields’ Damang Mine in Ghana. Their work demonstrates how spatial analysis and overlay methods can support decisions about mining operations.
+
+Mining lease boundaries provide important spatial information for identifying the geographical extent of approved mining rights. These boundaries represent areas recorded as being covered by mining licences. Accurate and up-to-date boundary data are essential because incomplete or outdated records may lead to misleading conclusions. Lease datasets should therefore come from reliable sources, and attention should be given to their accuracy, licence status and validity over time.
+
+Overlay analysis allows detected mining disturbances to be compared directly with mining lease boundaries. By intersecting disturbance footprints with lease polygons, GIS can identify areas that fall within, overlap or extend beyond a recorded lease. This information can help users understand how observed disturbances relate to the geographical limits of authorised mining rights.\citet{moomenAssessingApplicationsEarth2022} discussed the use of Earth observation and geospatial information for monitoring artisanal and small-scale mining. \citet{owusu-nimoSpatialDistributionPatterns2018} also examined the distribution of galamsey operations across the Western Region, showing the value of spatial information in understanding mining activity patterns.
+
+A disturbance located outside a recorded lease boundary may indicate possible unauthorised mining, but it does not prove that an offence has occurred. Boundary information may contain errors, and a licence’s status, conditions or validity period may have changed. For this reason, a spatial discrepancy should be treated as an issue requiring further investigation rather than as definitive evidence of illegal mining.
+
+\citet{owusu-nimoSpatialDistributionPatterns2018}  identified Tarkwa-Nsuaem as one of the municipalities with substantial galamsey activity in the Western Region. Their findings provide useful geographical context for this study. At the same time, a disturbance detected outside a lease boundary must be examined alongside the relevant licence records and field information before any conclusion is drawn.
+
+In this study, GIS will provide the spatial framework for combining detected mining disturbances with available mining lease boundary data in the Tarkwa-Nsuaem Municipality. Overlay analysis will be used to determine whether disturbances occur within or outside recorded lease areas. The results will be presented through a geospatial interface, helping users identify potential boundary discrepancies and direct further monitoring and investigation.
+
+
+\section{Related Studies}
+
+Several studies have used remote sensing, machine learning and GIS to monitor
+mining activities. Table~\ref{tab:related_studies} summarises their methods,
+contributions and limitations. Although these studies provide valuable
+foundations, they do not fully combine automated disturbance detection,
+multi-temporal monitoring and mining lease-boundary analysis into a single
+web-based system.
+
+{\small
+\begin{tabularx}{\textwidth}{
+|>{\raggedright\arraybackslash}p{2.3cm}
+|>{\raggedright\arraybackslash}X
+|>{\raggedright\arraybackslash}X
+|>{\raggedright\arraybackslash}X
+|>{\raggedright\arraybackslash}X|}
+\caption{Summary of related studies}
+\label{tab:related_studies}\\
+\hline
+\textbf{Author(s) and year}
+& \textbf{Research focus}
+& \textbf{Method}
+& \textbf{Main findings and contributions}
+& \textbf{Limitations and relevance} \\
+\hline
+\endfirsthead
+
+\caption*{\tablename~\thetable\ (continued): Summary of related studies}\\
+\hline
+\textbf{Author(s) and year}
+& \textbf{Research focus}
+& \textbf{Method}
+& \textbf{Main findings and contributions}
+& \textbf{Limitations and relevance} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+\textcite{owusu-nimoSpatialDistributionPatterns2018}
+& Distribution of illegal ASM activities
+& Field surveys, ArcGIS and Google Earth imagery
+& Identified 7,470 galamsey operations across 312 communities in
+  the Western Region, including 3,648 sites in Tarkwa-Nsuaem
+& The study used field and spatial mapping rather than automated
+  segmentation. It provides important geographical context. \\
+\hline
+
+\textcite{forkuorMappingMonitoringSmallScale2020}
+& Monitoring small-scale mining
+& Sentinel-1 radar time-series analysis
+& Used change detection to identify mining-related land-cover
+  changes in southwestern Ghana
+& It focused on radar monitoring and did not integrate deep learning,
+  optical imagery and lease-boundary analysis. \\
+\hline
+
+\textcite{malikUNetConvolutionalNeural2021}
+& Detection of placer mining disturbances
+& U-Net and Random Forest models applied to high-resolution imagery
+& Demonstrated that U-Net can identify and map mining disturbances
+& The study focused on placer mining in selected watersheds, whose
+  conditions may differ from those in Tarkwa-Nsuaem. \\
+\hline
+
+\textcite{moomenAssessingApplicationsEarth2022}
+& Earth observation for ASM monitoring
+& Review of satellite remote sensing and GIS approaches
+& Described how Earth-observation data can support ASM detection,
+  temporal monitoring and impact assessment
+& It is mainly a review rather than an operational detection system.
+  It supports this study's remote-sensing and GIS approach. \\
+\hline
+
+\textcite{sulemanSelectingSuitableSites2017}
+& Mine waste-dump site selection
+& GIS spatial analysis and weighted overlay
+& Demonstrated how GIS techniques can support mining planning and
+  site selection
+& It focused on waste-dump location rather than disturbance detection
+  or lease monitoring. It nevertheless provides useful GIS methods. \\
+\hline
+
+\textcite{silvaAutomatedDetectionAnalysis2023}
+& Detection of mine waste deposits
+& YOLOv7, a vision transformer and Sentinel-2 imagery
+& Developed an automated method for locating and measuring
+  waste deposits
+& It concentrated on mine waste deposits rather than the wider range
+  of ASM disturbances considered in this study. \\
+\hline
+
+\textcite{saputraMultimodalDeepLearning2025}
+& Mining-footprint segmentation
+& Comparison of U-Net, DeepLabV3+, FPN, SegFormer and different
+  image band combinations
+& Demonstrated that model architecture and input imagery affect
+  segmentation accuracy
+& It did not integrate temporal monitoring or mining lease-boundary
+  analysis. \\
+\hline
+
+\textcite{ofori-ampofoSmallMinesDSMultimodalDataset2025}
+& ASM image dataset development
+& SmallMinesDS dataset with optical imagery, radar imagery and
+  corresponding reference masks
+& Provided labelled Ghanaian data for training and evaluating
+  ASM detection models
+& Its geographical coverage may not represent every mining condition
+  in Tarkwa-Nsuaem, so its suitability must be assessed. \\
+\hline
+\end{tabularx}
+}
 
 \section{Chapter Summary and Research Gap}
-Chapter 2 presents a comprehensive review of ********.
+The literature shows that remote sensing and Geographic Information Systems (GIS) can help monitor mining-related land disturbance. Sentinel-1 and Sentinel-2 images provide complementary information for observing changes on the Earth’s surface. Artificial intelligence, especially deep learning, can also help identify and map disturbed areas.
 
+For example, \citet{forkuorMappingMonitoringSmallScale2020} used satellite time-series data to monitor small-scale mining in Ghana. \citet{malikUNetConvolutionalNeural2021} also showed that U-Net can help detect and measure mining disturbance. In addition, the `SmallMinesDS` dataset provides labelled satellite imagery for training and evaluating models that identify mining areas.
 
+Although these studies have made valuable contributions, they still have limitations. Many focus on detecting mining activity but do not examine how it relates to officially recorded mining lease boundaries. Others are based on specific locations, datasets or types of disturbance, which may limit their usefulness in different settings. Differences in image resolution, seasonal conditions and surface characteristics can also affect detection accuracy. Most importantly, detecting disturbed land does not prove that the mining activity is authorised or unauthorised.
+
+There is therefore a need to combine AI-based mining disturbance detection with geospatial monitoring of mining lease boundaries in the Tarkwa-Nsuaem Municipality. Existing studies provide useful methods for identifying mining activity and analysing its distribution, but fewer systems bring disturbance detection, temporal monitoring and lease-boundary analysis together on one platform.
+
+This study aims to address that gap by developing an AI-powered geospatial system for detecting mining-related land disturbance and examining it against recorded mining lease boundaries. The system will use Sentinel-1 and Sentinel-2 imagery to identify and monitor disturbed areas. The `SmallMinesDS` dataset will support model training and evaluation, while GIS techniques will be used to compare detected areas with available lease-boundary data.
+
+The system will also provide a geospatial interface where users can view disturbance detections and their relationship to mining leases. Areas that appear to fall outside recorded leases may be flagged for further review. These detections will indicate possible concerns, rather than proving that illegal mining has occurred. By combining AI-based detection, satellite imagery and GIS analysis, the study aims to provide a practical tool for monitoring mining disturbance and lease-related issues in the study area.

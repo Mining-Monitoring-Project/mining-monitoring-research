@@ -6,68 +6,560 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Overview}
+This chapter explains how the study will be carried out to develop a geospatial system for mapping mining-related land disturbance in the Tarkwa-Nsuaem Municipality, Ghana. It describes the research design, study area, data sources, image preparation, model development and evaluation.
+
+The study will use Sentinel-1 and Sentinel-2 satellite imagery, the `SmallMinesDS` dataset and available mining lease boundary data. A deep-learning model based on U-Net will be developed to identify mining-related disturbances. The resulting maps will be analysed in a GIS to see how detected areas relate to recorded lease boundaries. Images from selected periods will also be compared to examine how disturbances change over time.
+
+The chapter will also explain how the web-based geospatial platform will be developed and how the model and system will be evaluated. Comparing detected areas with lease boundaries will help flag locations for further investigation; it will not, by itself, confirm whether a mining operation violates its licence.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Research Design}
+This study will use an applied, quantitative approach that combines satellite imagery, deep learning and Geographic Information Systems (GIS). It will focus on mapping mining-related land disturbance and examining how detected areas relate to recorded mining lease boundaries.
+
+The work will be carried out in several stages. First, Sentinel-1 and Sentinel-2 imagery, the `SmallMinesDS` dataset and available mining lease boundary data will be collected and prepared for analysis. The dataset will be assessed for its suitability, and its labelled imagery will be used to develop and evaluate a U-Net model for segmenting mining-related disturbances.
+
+Once trained, the model will be applied to suitable satellite imagery covering the Tarkwa-Nsuaem Municipality. Its outputs will be compared across selected observation periods to examine how detected disturbances change over time. GIS analysis will then be used to compare the mapped areas with available lease boundaries and identify locations that appear to fall within or outside recorded lease areas. These locations will be treated as potential areas for further investigation, not as proof of a licensing violation.
+
+Finally, the detection and spatial-analysis components will be integrated into a geospatial platform. The model will be evaluated using Precision, Recall, F1-score and Intersection over Union (IoU). The platform will also be assessed to determine whether it works as intended and presents the results clearly.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Study Area}
+This study will be conducted in the Tarkwa-Nsuaem Municipality in Ghana’s Western Region, with Tarkwa as its administrative capital. The municipality shares boundaries with Prestea-Huni Valley to the north, Nzema East to the west, Ahanta West to the south and Mpohor to the east \citep{WR_TarkwaNsuaem_MTDP_20182021pdf} Tarkwa-Nsuaem is an important mining area, largely because its geological formations include the Birimian and Tarkwaian rocks, which contain valuable minerals such as gold and manganese. These resources have supported the growth of both large-scale and small-scale mining.
+
+
+Mining has contributed to economic activity in the municipality, but it has also caused environmental problems. Clearing vegetation, excavating land and discharging waste can degrade forest areas and pollute rivers and other water bodies. These issues make Tarkwa-Nsuaem suitable for a study that uses satellite imagery and artificial intelligence to identify and monitor mining-related land disturbance.
+
+
+The municipality was selected because it has extensive mining activities and a need for effective monitoring methods. The study will examine disturbed areas and compare their location with available mining lease boundaries. This will help identify areas that appear to occur within or outside recorded lease areas.
+
+
+The geographical boundary of Tarkwa-Nsuaem will guide satellite image acquisition and spatial analysis. A map showing the municipality’s location within Ghana and the Western Region will be included to provide a clear overview of the study area.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Data Sources and Acquisition}
+This study will use satellite imagery, labelled mining data and mining lease boundaries to detect and analyse mining-related land disturbance. Each dataset will serve a different purpose. Satellite imagery will show land-surface conditions, `SmallMinesDS` will support AI model development, and mining lease boundaries will enable spatial analysis.
+
+Sentinel-1 and Sentinel-2 imagery will be the main satellite data sources. Sentinel-1 provides radar observations, while Sentinel-2 provides optical observations. Using both datasets will allow the study to examine different features of mining-affected land.
 
 \subsection{Sentinel-1 Satellite Imagery}
+Sentinel-1 imagery will be used as a principal data source. Sentinel-1 belongs to the European Union’s Copernicus Earth-observation programme and uses Synthetic Aperture Radar (SAR) to record information about the Earth’s surface. Unlike optical satellites, Sentinel-1 can collect images during the day or at night and through cloud cover \citep{SentinelCollectionsEarth}. It can therefore provide useful observations when optical imagery is unavailable.
 
+For this study, Sentinel-1 will help show surface changes associated with mining, including excavated areas, exposed ground and disturbed surfaces. The imagery will be obtained from the Copernicus Data Space Ecosystem or Google Earth Engine, depending on availability and processing requirements.
+
+Where possible, the study will use Ground Range Detected (GRD) products acquired in the Interferometric Wide (IW) swath mode. Dual-polarisation data, commonly VV and VH, will also be considered because they provide additional information about surface characteristics \citep{ecosystemSentinel1CopernicusData}. The selected images will cover the observation periods required for the study.
+
+The imagery will be preprocessed before it is used for mining disturbance detection and multi-temporal analysis. Sentinel-1 will also provide radar information to complement the optical observations from Sentinel-2.
 \subsection{Sentinel-2 Satellite Imagery}
+
+Sentinel-2 imagery will provide optical information for identifying mining-related land disturbances in the study area. Sentinel-2 is a Copernicus mission designed to monitor land surfaces. Its multispectral sensor captures visible, near-infrared and short-wave infrared bands, making the imagery useful for distinguishing vegetation, water bodies and exposed ground
+\citep{ecosystemSentinel2CopernicusData}.
+
+The imagery will be obtained from the Copernicus Data Space Ecosystem and Google Earth Engine. Images covering the Tarkwa-Nsuaem Municipality will be selected based on their spatial coverage, acquisition dates and cloud conditions. Pixels affected by clouds or cloud shadows will be excluded where necessary to improve the quality of the data used for analysis.
+
+Previous studies have demonstrated the value of Sentinel-2 imagery for mapping artisanal and small-scale mining in Ghana. For example,
+\citet{gallweySentinel2BasedMultispectral2020} used Sentinel-2 imagery with a multispectral convolutional neural network to detect artisanal mining across southern Ghana.
+\citet{barenblittLargeFootprintSmallscale2021} also used satellite imagery and change-detection methods to examine the growth of small-scale gold mining and its effects on vegetation in southwestern Ghana.
+
+In this study, Sentinel-2 imagery will help identify features associated with mining disturbance, including exposed land, excavation areas, spoil deposits and mining ponds. The relevant spectral bands will be prepared and used as model inputs for mining disturbance detection.
 
 \subsection{SmallMinesDS Dataset}
 
+The \texttt{SmallMinesDS} dataset will provide labelled satellite imagery for training and evaluating the proposed mining disturbance detection model.
+It was developed to support the mapping of artisanal and small-scale gold
+mining using information from several types of satellite data.
+\citet{ofori-ampofoSmallMinesDSMultimodalDataset2025} explain that the dataset
+covers five districts in southwestern Ghana and includes observations from
+two periods.
+
+The dataset combines Sentinel-1 radar imagery, Sentinel-2 multispectral
+imagery and elevation data. It also includes reference masks that identify
+mining-related areas. These labels provide examples from which the model can
+learn to distinguish mining disturbance from non-mining surfaces.
+
+Before the dataset is used, its image structure, available bands, spatial
+resolution and reference labels will be examined. The image data and masks
+will then be prepared so that they are correctly aligned and have compatible
+dimensions. The images may also be divided into smaller patches to make them
+suitable for model training.
+
+The dataset is relevant to this study because it was developed using satellite
+observations from southwestern Ghana, an area that shares environmental and
+mining characteristics with Tarkwa-Nsuaem. However, it should not be assumed
+that \texttt{SmallMinesDS} represents every mining condition or location within
+the municipality. If necessary, additional satellite imagery and local
+reference data will be obtained to improve the model's relevance to the study
+area.
+
 \subsection{Mining Lease Boundary Data}
+
+Mining lease boundary data will be obtained from the Ghana Mining Repository,
+an online platform that provides access to mining licence information and
+related spatial records in Ghana \citep{GhanaRepository}. This repository will
+serve as a source of available lease information within the study area.
+
+The downloaded records will be examined to determine their spatial coverage,
+licence attributes and overall completeness. Where the records are available
+as geographic data, they will be converted into a suitable GIS format. Their
+coordinate reference systems will also be checked to ensure that they align
+correctly with the satellite imagery and other spatial datasets.
+
+The lease boundaries will be used to examine how detected mining disturbances
+relate to recorded mining concessions. The disturbance footprints generated
+by the model will be overlaid with the lease polygons in a Geographic
+Information System (GIS). This analysis will identify disturbances that occur
+within or outside mapped lease areas.
+
+However, a disturbance located outside a mapped lease boundary will not
+automatically be considered evidence of illegal mining. Instead, it will be
+flagged as an area requiring further investigation. The completeness,
+accuracy and currency of the licence records must also be considered before
+any conclusion is made. This cautious approach reflects the legal framework
+established under the Minerals and Mining Act, 2006 (Act 703), as amended
+\citep{MineralsMiningAct2019}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Data Pre-processing}
 
+Data pre-processing will prepare the satellite images and reference data for
+model development. It will help address differences in image quality, spatial
+resolution, file formats and pixel values. These steps are important because
+inconsistencies in satellite imagery can affect image analysis and change
+detection \citep{panujuChangeDetectionTechniques2020,
+hematiSystematicReviewLandsat2021}. The pre-processing will include satellite
+image preparation, image tiling and normalisation, and dataset preparation.
+
 \subsection{Satellite Image Pre-processing}
+
+Sentinel-1 and Sentinel-2 images provide different types of information, so
+they will be processed using separate methods. Both datasets will then be
+prepared to ensure that they can be used consistently in the analysis.
+
+For Sentinel-1 imagery, pre-processing will include orbit correction,
+radiometric calibration, speckle-noise reduction and terrain correction where
+required. These steps will improve the quality of the radar images and reduce
+noise that could interfere with the identification of mining disturbance.
+The VV and VH polarisation bands will be considered as model inputs.
+\citet{forkuorMappingMonitoringSmallScale2020} demonstrated the use of
+Sentinel-1 time-series imagery for monitoring small-scale mining in Ghana.
+
+For Sentinel-2 imagery, pixels affected by clouds or cloud shadows will be
+identified and removed or masked. The relevant visible, near-infrared and
+short-wave infrared bands will then be selected. Bands with different spatial
+resolutions will be resampled to a common resolution where necessary. This
+will ensure that the selected bands are geographically aligned before they are
+combined or used as model inputs.
+\citet{gallweySentinel2BasedMultispectral2020} demonstrated the use of
+Sentinel-2 multispectral imagery for detecting artisanal and small-scale
+mining in Ghana.
+
+Both datasets will be clipped to the boundary of the Tarkwa-Nsuaem
+Municipality. Their coordinate reference systems, spatial extents and pixel
+alignment will also be checked to ensure consistency. These steps will produce
+spatially compatible imagery for model development and subsequent analysis.
 
 \subsection{Image Tiling and Normalisation}
 
+After pre-processing, the satellite images will be divided into smaller,
+fixed-size image patches. This process, known as image tiling, makes the data
+easier to manage during model training and reduces the computational demand
+of processing complete satellite images. Image-based semantic segmentation
+models commonly use smaller, regular image sections to learn spatial patterns
+and identify target features
+\citep{lvDeepLearningbasedSemantic2023}.
+
+The image patches will be created using consistent dimensions and spatial
+boundaries. The corresponding reference masks will be divided using the same
+boundaries so that every image patch matches its label. Patches that contain
+relevant mining disturbance features will be retained. Patches with excessive
+missing data or severe cloud contamination will be excluded.
+
+Normalisation will then be applied to keep the input values within consistent
+numerical ranges. This helps reduce differences in data magnitude and supports
+stable model training. Separate normalisation values may be used for optical
+and radar bands because the two data types have different characteristics.
+The selected procedure will be applied consistently to the training,
+validation and testing subsets.
+
 \subsection{Dataset Preparation}
 
+Dataset preparation will involve organising the processed image patches and
+their corresponding reference masks into a format suitable for model
+development. The \texttt{SmallMinesDS} dataset will provide a key source of
+labelled satellite imagery for training and evaluation.
+\citet{ofori-ampofoSmallMinesDSMultimodalDataset2025} introduced this
+multimodal dataset for mapping artisanal and small-scale gold mining in
+southwestern Ghana.
+
+The reference masks will be checked to ensure that their dimensions and
+spatial positions correspond to the satellite image patches. The model will
+distinguish mining-related disturbances from areas that are not disturbed.
+Relevant features will include excavation pits, exposed mining surfaces,
+spoil deposits and mining ponds. However, not every exposed or bare surface
+will be automatically classified as a mining disturbance.
+
+The dataset will be divided into training, validation and testing subsets.
+This separation will allow the model to be developed and evaluated using
+independent data. Spatial or temporal blocks will be kept in separate subsets
+where possible. This will reduce data leakage and provide a more reliable
+assessment of the model's ability to detect disturbances in different
+locations and periods.
+
+Finally, the prepared image patches and reference masks will be organised
+into a consistent directory structure and file format for use with the chosen
+deep-learning framework. This will provide the input data required to train,
+validate and test the proposed U-Net model.
+\citet{lvDeepLearningbasedSemantic2023} discuss deep-learning approaches to
+remote-sensing semantic segmentation, while
+\citet{malikUNetConvolutionalNeural2021} demonstrate the use of U-Net models
+to detect and measure mining disturbances.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{AI Model Development}
+\section{Data Pre-processing}
 
-\subsection{Model Selection}
+Data pre-processing will prepare the satellite images and reference data for
+model development. It will help address differences in image quality, spatial
+resolution, file formats and pixel values. These steps are important because
+inconsistencies in satellite imagery can affect image analysis and change
+detection \citep{panujuChangeDetectionTechniques2020,
+hematiSystematicReviewLandsat2021}. The pre-processing will include satellite
+image preparation, image tiling and normalisation, and dataset preparation.
 
-\subsection{U-Net Model Architecture}
+\subsection{Satellite Image Pre-processing}
 
-\subsection{Model Training, Validation and Testing}
+Sentinel-1 and Sentinel-2 images provide different types of information, so
+they will be processed using separate methods. Both datasets will then be
+prepared to ensure that they can be used consistently in the analysis.
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+For Sentinel-1 imagery, pre-processing will include orbit correction,
+radiometric calibration, speckle-noise reduction and terrain correction where
+required. These steps will improve the quality of the radar images and reduce
+noise that could interfere with the identification of mining disturbance.
+The VV and VH polarisation bands will be considered as model inputs.
+\citet{forkuorMappingMonitoringSmallScale2020} demonstrated the use of
+Sentinel-1 time-series imagery for monitoring small-scale mining in Ghana.
+
+For Sentinel-2 imagery, pixels affected by clouds or cloud shadows will be
+identified and removed or masked. The relevant visible, near-infrared and
+short-wave infrared bands will then be selected. Bands with different spatial
+resolutions will be resampled to a common resolution where necessary. This
+will ensure that the selected bands are geographically aligned before they are
+combined or used as model inputs.
+\citet{gallweySentinel2BasedMultispectral2020} demonstrated the use of
+Sentinel-2 multispectral imagery for detecting artisanal and small-scale
+mining in Ghana.
+
+Both datasets will be clipped to the boundary of the Tarkwa-Nsuaem
+Municipality. Their coordinate reference systems, spatial extents and pixel
+alignment will also be checked to ensure consistency. These steps will produce
+spatially compatible imagery for model development and subsequent analysis.
+
+\subsection{Image Tiling and Normalisation}
+
+After pre-processing, the satellite images will be divided into smaller,
+fixed-size image patches. This process, known as image tiling, makes the data
+easier to manage during model training and reduces the computational demand
+of processing complete satellite images. Image-based semantic segmentation
+models commonly use smaller, regular image sections to learn spatial patterns
+and identify target features
+\citep{lvDeepLearningbasedSemantic2023}.
+
+The image patches will be created using consistent dimensions and spatial
+boundaries. The corresponding reference masks will be divided using the same
+boundaries so that every image patch matches its label. Patches that contain
+relevant mining disturbance features will be retained. Patches with excessive
+missing data or severe cloud contamination will be excluded.
+
+Normalisation will then be applied to keep the input values within consistent
+numerical ranges. This helps reduce differences in data magnitude and supports
+stable model training. Separate normalisation values may be used for optical
+and radar bands because the two data types have different characteristics.
+The selected procedure will be applied consistently to the training,
+validation and testing subsets.
+
+\subsection{Dataset Preparation}
+
+Dataset preparation will involve organising the processed image patches and
+their corresponding reference masks into a format suitable for model
+development. The \texttt{SmallMinesDS} dataset will provide a key source of
+labelled satellite imagery for training and evaluation.
+\citet{ofori-ampofoSmallMinesDSMultimodalDataset2025} introduced this
+multimodal dataset for mapping artisanal and small-scale gold mining in
+southwestern Ghana.
+
+The reference masks will be checked to ensure that their dimensions and
+spatial positions correspond to the satellite image patches. The model will
+distinguish mining-related disturbances from areas that are not disturbed.
+Relevant features will include excavation pits, exposed mining surfaces,
+spoil deposits and mining ponds. However, not every exposed or bare surface
+will be automatically classified as a mining disturbance.
+
+The dataset will be divided into training, validation and testing subsets.
+This separation will allow the model to be developed and evaluated using
+independent data. Spatial or temporal blocks will be kept in separate subsets
+where possible. This will reduce data leakage and provide a more reliable
+assessment of the model's ability to detect disturbances in different
+locations and periods.
+
+Finally, the prepared image patches and reference masks will be organised
+into a consistent directory structure and file format for use with the chosen
+deep-learning framework. This will provide the input data required to train,
+validate and test the proposed U-Net model.
+\citet{lvDeepLearningbasedSemantic2023} discuss deep-learning approaches to
+remote-sensing semantic segmentation, while
+\citet{malikUNetConvolutionalNeural2021} demonstrate the use of U-Net models
+to detect and measure mining disturbances.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Mining Disturbance Detection}
+
+The trained U-Net model will be applied to the prepared satellite imagery to
+identify areas affected by mining-related activities. For each image, the
+model will produce a segmentation mask that classifies pixels as mining
+disturbance or non-disturbance.
+
+The model will focus on features commonly associated with artisanal and
+small-scale mining, including excavation pits, exposed soil, spoil deposits
+and water-filled mining ponds. It will learn these features from the spatial
+and spectral patterns present in the training data. Previous studies have
+shown that satellite imagery and machine-learning techniques can identify
+mining-related land disturbance in Ghana
+\citep{barenblittLargeFootshipSmallscale2021,
+gallweySentinel2BasedMultispectral2020}.
+
+The predicted masks will be converted from raster format into geospatial
+features. Raster-to-vector conversion will represent each detected disturbance
+area as a polygon containing information about its location and estimated
+area.
+
+Before the results are finalised, small or isolated detections will be
+examined to determine whether they reflect real disturbances or classification
+errors. The remaining polygons will provide the information needed for
+temporal monitoring and spatial comparison with mining lease boundaries.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Multi-Temporal Analysis}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{GIS-Based Mining Lease Compliance Analysis}
+Multi-temporal analysis will be used to examine how mining-related
+disturbances change between different observation periods. This involves
+comparing the satellite images and model predictions generated for selected
+dates. Previous studies have demonstrated the value of satellite time-series
+data for monitoring mining activities and land-cover change
+\citep{forkuorMappingMonitoringSmallScale2020,
+barenblittLargeFootshipSmallscale2021}.
+
+The trained U-Net model will be applied to each selected observation period
+to produce a separate disturbance map. These maps will then be compared to
+identify areas where disturbances first appeared, expanded, contracted or
+remained unchanged.
+
+The spatial extent of each disturbance will also be measured for the selected
+periods. Newly detected areas and changes in previously identified footprints
+will be recorded where possible. Images taken in different seasons will be
+interpreted carefully because rainfall, vegetation growth and surface moisture
+can alter the appearance of land surfaces and produce changes that are not
+related to mining.
+
+The multi-temporal results will show how mining-related disturbances develop
+over time in the Tarkwa-Nsuaem Municipality. They will also help identify
+areas that may require closer monitoring or field verification.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Geospatial System Implementation Approach}
+\section{GIS-Based Mining Lease Screening}
+
+A GIS-based analysis will be used to examine the spatial relationship between
+detected mining disturbances and available mining lease boundaries. The lease
+boundary data will be obtained from the Ghana Mining Repository
+\citep{GhanaRepository}. The records will be checked and prepared before they
+are combined with the model predictions.
+
+The disturbance polygons generated by U-Net will be overlaid with the mining
+lease polygons. Spatial intersection and difference operations will identify
+disturbances that occur within recorded leases, overlap their boundaries or
+extend outside them. Where the available data allow, the size of each detected
+area within and outside a lease will also be calculated.
+
+This analysis will take account of the legal framework established by the
+Minerals and Mining Act, 2006 (Act 703), as amended
+\citep{MineralsMiningAct2019}. However, a disturbance outside a recorded
+lease boundary will not automatically be considered evidence of illegal
+mining. Instead, it will be marked as an area requiring further investigation,
+since the accuracy, currency and licence conditions of the available records
+must also be verified.
+
+The GIS analysis will provide a structured way to identify spatial
+discrepancies between detected disturbances and recorded mining rights. These
+results will support further monitoring rather than independent legal
+determinations.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Geospatial System Implementation}
+
+A web-based geospatial system will be developed to present the mining
+disturbance results and support their examination alongside lease boundaries.
+The system will bring together the trained AI model, GIS operations and an
+interactive map interface.
 
 \subsection{Proposed System Architecture}
 
+The system will use a client-server architecture consisting of a frontend,
+backend, database or geospatial data component and AI model component.
+
+The frontend will provide an interactive interface for viewing the study area,
+mining disturbances and mining lease boundaries. The backend will receive
+requests from the interface, coordinate the available operations and provide
+the stored or processed results.
+
+The AI model component will contain the trained U-Net model and generate
+disturbance predictions from prepared satellite images. The geospatial
+processing component will perform operations such as raster-to-vector
+conversion, spatial overlay and area calculations. The data management
+component will organise satellite imagery, predictions, lease boundaries and
+temporal outputs.
+
+Communication between the frontend and backend will be handled through
+application programming interfaces (APIs). Vector results will be exchanged
+using suitable formats, including GeoJSON, to support display on the map.
+
 \subsection{Backend Development Approach}
+
+The backend will be developed using FastAPI. It will provide API endpoints for
+retrieving disturbance records, mining lease information and multi-temporal
+analysis results. It will also validate user requests and coordinate the
+operations required for spatial analysis.
+
+Where implemented, the trained U-Net model will be integrated into the backend
+so that suitable satellite image inputs can be processed. The resulting
+predictions will be converted into geospatial features and returned to the
+frontend through the API.
+
+The backend will also check data formats and coordinate reference systems
+before spatial operations are performed. This will provide a controlled link
+between AI-based detection, GIS analysis and web visualisation.
 
 \subsection{Geospatial Data Management}
 
-\subsection{Frontend and Map Visualisation Approach}
+Spatial datasets used by the system will include satellite imagery, predicted
+disturbance masks, disturbance polygons, mining lease boundaries and
+multi-temporal results.
+
+Raster data will be processed using appropriate geospatial tools, while vector
+data will be managed using libraries such as GeoPandas and Shapely. The
+coordinate reference systems of the datasets will be checked before they are
+combined or used for spatial calculations.
+
+Processed results will be stored in suitable formats for retrieval and
+visualisation. GeoJSON will be used where appropriate to transfer vector
+features between the backend and the map interface. Each detected disturbance
+will be associated with attributes such as location, estimated area and
+observation period, subject to the information available.
+
+\subsection{Frontend and Map Visualisation}
+
+The frontend will be developed as a web-based interface using Leaflet for
+interactive map visualisation. The map will display the Tarkwa-Nsuaem
+Municipality boundary, detected mining disturbances and available mining lease
+polygons.
+
+Separate map layers will be used so that users can distinguish model
+predictions from lease boundaries and other geographic information. Users will
+be able to zoom, pan and select map features to view their associated
+attributes.
+
+The interface will also present multi-temporal information where available.
+Users will be able to compare disturbance locations and sizes across
+observation periods. The aim is to present the results clearly and make them
+accessible for further monitoring and investigation.
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Model and System Evaluation}
 
+The developed model and geospatial system will be evaluated to determine their
+accuracy, functionality and ease of use.
+
 \subsection{Model Performance Evaluation}
+
+The trained U-Net model will be evaluated using an independent testing dataset.
+Its predicted masks will be compared with the corresponding reference masks to
+measure how accurately the model identifies mining-related disturbance.
+
+Model performance will be measured using precision, recall, F1-score and
+Intersection over Union (IoU)
+\citep{malikUNetConvolutionalNeural2021,
+ofori-ampofoSmallMinesDSMultimodalDataset2025}. These metrics describe
+different aspects of pixel-level classification and segmentation.
+
+Precision measures the proportion of pixels predicted as disturbed land that
+were correctly identified. Recall measures the proportion of actual disturbed
+pixels that the model detected. The F1-score combines precision and recall,
+while IoU measures the overlap between predicted and reference disturbance
+areas.
+
+The metrics will be calculated using:
+
+\[
+\text{Precision} = \frac{TP}{TP+FP}
+\]
+
+\[
+\text{Recall} = \frac{TP}{TP+FN}
+\]
+
+\[
+\text{F1-score} =
+2 \times
+\frac{\text{Precision}\times\text{Recall}}
+{\text{Precision}+\text{Recall}}
+\]
+
+\[
+\text{IoU} = \frac{TP}{TP+FP+FN}
+\]
+
+Here, \(TP\) is the number of true positive pixels, \(FP\) is the number of
+false positive pixels and \(FN\) is the number of false negative pixels.
+
+Together, these metrics will indicate how well the model detects mining
+disturbance while limiting false detections and missed areas.
 
 \subsection{System Functional and Usability Evaluation}
 
+The geospatial system will be tested to determine whether it performs its main
+functions correctly and whether users can operate the interface effectively.
+
+The functional evaluation will check whether the system can retrieve and
+display geospatial data, show predicted disturbances, display mining lease
+boundaries and present multi-temporal results. API endpoints will be tested
+to confirm that they return the expected responses and handle valid requests
+appropriately.
+
+The map interface will be examined to ensure that users can navigate the study
+area, switch map layers and retrieve information about displayed features.
+The spatial overlay results will also be checked to confirm that disturbance
+polygons are compared correctly with available lease boundaries.
+
+Usability evaluation will consider interface clarity, ease of navigation and
+whether the information is presented in an understandable format. Feedback
+may be obtained from selected users to identify difficulties or unclear
+features.
+
+The evaluation results will help determine whether the system is functional
+and whether it presents mining disturbance information clearly enough for
+practical use.
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Chapter Summary}
+
+This chapter has described the methodology for developing an AI-powered
+geospatial system for detecting mining-related land disturbance in the
+Tarkwa-Nsuaem Municipality. It covered the research design, study area, data
+sources, satellite image preparation and development of the detection model.
+
+It also explained the multi-temporal analysis, GIS-based lease screening,
+web-based system implementation and model evaluation procedures. Overall,
+the methodology provides a structured process for identifying disturbance
+areas, examining their relationship with recorded lease boundaries and
+presenting the results through a geospatial platform.
